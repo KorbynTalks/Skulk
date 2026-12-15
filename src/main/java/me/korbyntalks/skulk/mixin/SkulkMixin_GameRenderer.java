@@ -1,19 +1,18 @@
 package me.korbyntalks.skulk.mixin;
 
-import me.korbyntalks.skulk.Mouse;
 import me.korbyntalks.skulk.Skulk;
 import me.korbyntalks.skulk.config.Config;
+import me.korbyntalks.skulk.utils.PlayerDirection;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.entity.mob.player.ClientPlayerEntity;
 import net.minecraft.client.render.GameRenderer;
 
 import net.minecraft.client.render.Window;
+import org.lwjgl.input.Mouse;
+import org.lwjgl.input.Keyboard;
 import org.lwjgl.opengl.Display;
 import org.lwjgl.opengl.GL11;
-import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
-import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.*;
 
 @Mixin(GameRenderer.class)
 public abstract class SkulkMixin_GameRenderer {
@@ -42,9 +41,6 @@ public abstract class SkulkMixin_GameRenderer {
         }
 
         while(!Thread.currentThread().isInterrupted()) {
-            float mouseX = Mouse.dX();
-            float mouseY = Mouse.dY();
-
             if (Config.GrabImprovedMouse() == 1) {
                 if(minecraft.world == null) {
                     player = null;
@@ -59,13 +55,30 @@ public abstract class SkulkMixin_GameRenderer {
                         player = minecraft.player;
                     }
 
-                    player.yaw = (float)(player.yaw + mouseX * Config.GrabSensitivity());
-                    player.pitch = (float)(player.pitch - mouseY * invert() * Config.GrabSensitivity());
+                    if(player.yaw < -180.0f) {
+                        player.yaw = 180.0f;
+                    } else if (player.yaw > 360.0f) {
+                        player.yaw = 0.0f;
+                    }
+
+                    player.yaw = (float)(player.yaw + Mouse.getDX() * Config.GrabSensitivity());
+                    player.pitch = (float)(player.pitch - Mouse.getDY() * invert() * Config.GrabSensitivity());
 
                     if(player.pitch < -90.0f) {
                         player.pitch = -90.0f;
                     } else if (player.pitch > 90.0f) {
                         player.pitch = 90.0f;
+                    }
+
+                    if(Config.GrabDebug() == 1) {
+                        if(org.lwjgl.input.Keyboard.isKeyDown(Keyboard.KEY_K)) {
+                            Skulk.LOGGER.info("yaw: {} direction: {}", player.yaw, PlayerDirection.direction(player));
+                            try {
+                                Thread.sleep(100L);
+                            } catch (InterruptedException e) {
+                                throw new RuntimeException(e);
+                            }
+                        }
                     }
                 } else {
                     if(org.lwjgl.input.Mouse.isGrabbed()) {
@@ -121,8 +134,8 @@ public abstract class SkulkMixin_GameRenderer {
         Window window = new Window(this.minecraft.width, this.minecraft.height);
         int windowWidth = window.getWidth();
         int windowHeight = window.getHeight();
-        int uiMouseX = (int)Mouse.basicMouseX() * windowWidth / this.minecraft.width;
-        int uiMouseY = windowHeight - (int)Mouse.basicMouseY() * windowHeight / this.minecraft.height - 1;
+        int uiMouseX = Mouse.getX() * windowWidth / this.minecraft.width;
+        int uiMouseY = windowHeight - Mouse.getY() * windowHeight / this.minecraft.height - 1;
         if (this.minecraft.world != null) {
             this.renderWorld(tickDelta);
             this.minecraft.gui.render(tickDelta);
