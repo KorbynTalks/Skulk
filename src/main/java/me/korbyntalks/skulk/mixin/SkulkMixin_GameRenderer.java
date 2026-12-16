@@ -55,12 +55,6 @@ public abstract class SkulkMixin_GameRenderer {
                         player = minecraft.player;
                     }
 
-                    if(player.yaw < -180.0f) {
-                        player.yaw = 180.0f;
-                    } else if (player.yaw > 360.0f) {
-                        player.yaw = 0.0f;
-                    }
-
                     player.yaw = (float)(player.yaw + Mouse.getDX() * Config.GrabSensitivity());
                     player.pitch = (float)(player.pitch - Mouse.getDY() * invert() * Config.GrabSensitivity());
 
@@ -72,7 +66,7 @@ public abstract class SkulkMixin_GameRenderer {
 
                     if(Config.GrabDebug() == 1) {
                         if(org.lwjgl.input.Keyboard.isKeyDown(Keyboard.KEY_K)) {
-                            Skulk.LOGGER.info("yaw: {} direction: {}", player.yaw, PlayerDirection.direction(player));
+                            Skulk.LOGGER.info("yaw: {} direction: {} fixed yaw: {}", player.yaw, PlayerDirection.direction(player), PlayerDirection.fixedPlayerYaw(player));
                             try {
                                 Thread.sleep(100L);
                             } catch (InterruptedException e) {
