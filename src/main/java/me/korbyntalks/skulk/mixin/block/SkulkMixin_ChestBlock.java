@@ -39,13 +39,14 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
             return this.sprite + 1;
         }
         if(face == faceTowardsPlayer(world) && isDoubleChest(world, x, y, z)) {
-            int xBlock = world.getBlock(x - 1, y, z) == this.id ? world.getBlock(x - 1, y, z) : world.getBlock(x + 1, y, z) == this.id ? world.getBlock(x + 1, y, z) : 0;
-            int zBlock = world.getBlock(x, y, z - 1) == this.id ? world.getBlock(x, y, z - 1) : world.getBlock(x, y, z + 1) == this.id ? world.getBlock(x, y, z + 1) : 0;
-
-            if(IS_SOLID[xBlock]) {
+            if(world.getBlock(x - 1, y, z) == this.id) {
+                return this.sprite + 15;
+            } else if(world.getBlock(x, y, z + 1) == this.id) {
                 return this.sprite + 16;
             }
-            if(IS_SOLID[zBlock]) {
+            if(world.getBlock(x, y, z - 1) == this.id) {
+                return this.sprite + 15;
+            } else if(world.getBlock(x + 1, y, z) == this.id) {
                 return this.sprite + 16;
             }
         }
