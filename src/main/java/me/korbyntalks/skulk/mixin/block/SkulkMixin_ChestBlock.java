@@ -1,6 +1,6 @@
 package me.korbyntalks.skulk.mixin.block;
 
-import me.korbyntalks.skulk.utils.PlayerDirection;
+import me.korbyntalks.skulk.Skulk;
 import net.minecraft.block.BlockWithBlockEntity;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.block.material.Material;
@@ -8,18 +8,15 @@ import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.Unique;
 
 import static me.korbyntalks.skulk.utils.BlockFaces.TOP;
 import static me.korbyntalks.skulk.utils.BlockFaces.BOTTOM;
+import static me.korbyntalks.skulk.utils.BlockFaces.faceTowardsPlayer;
 
 @Mixin(ChestBlock.class)
 public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
     @Shadow
     protected abstract boolean isDoubleChest(World world, int x, int y, int z);
-
-    @Shadow
-    public abstract boolean canBePlaced(World world, int x, int y, int z);
 
     protected SkulkMixin_ChestBlock(int i, Material material) {
         super(i, material);
@@ -38,29 +35,21 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
             return this.sprite - 1;
         }
 
-        if(face == FaceTowardsPlayer(world) && !isDoubleChest(world, x, y, z)) {
+        if(face == faceTowardsPlayer(world) && !isDoubleChest(world, x, y, z)) {
             return this.sprite + 1;
+        }
+        if(face == faceTowardsPlayer(world) && isDoubleChest(world, x, y, z)) {
+            int xBlock = world.getBlock(x - 1, y, z) == this.id ? world.getBlock(x - 1, y, z) : world.getBlock(x + 1, y, z) == this.id ? world.getBlock(x + 1, y, z) : 0;
+            int zBlock = world.getBlock(x, y, z - 1) == this.id ? world.getBlock(x, y, z - 1) : world.getBlock(x, y, z + 1) == this.id ? world.getBlock(x, y, z + 1) : 0;
+
+            if(IS_SOLID[xBlock]) {
+                return this.sprite + 16;
+            }
+            if(IS_SOLID[zBlock]) {
+                return this.sprite + 16;
+            }
         }
 
         return this.sprite;
-    }
-
-    @Unique
-    private static int FaceTowardsPlayer(World world) {
-        if(PlayerDirection.direction(world.player) == 0) {
-            return 2;
-        }
-        if(PlayerDirection.direction(world.player) == 1) {
-            return 3;
-        }
-        if(PlayerDirection.direction(world.player) == 2) {
-            return 4;
-        }
-        if(PlayerDirection.direction(world.player) == 3) {
-            return 5;
-        }
-
-        return 3;
-        // South: 3, North: 2, West: 4, East: 5
     }
 }
