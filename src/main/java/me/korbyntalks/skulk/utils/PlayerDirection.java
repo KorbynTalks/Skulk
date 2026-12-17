@@ -12,7 +12,7 @@ public interface PlayerDirection {
         if(player != null) {
             if(fixedPlayerYaw(player) > -45 && fixedPlayerYaw(player) < 45)
                 return 0;
-            if(fixedPlayerYaw(player) > 135 && fixedPlayerYaw(player) < 180 || fixedPlayerYaw(player) > -180 && fixedPlayerYaw(player) < -135)
+            if(fixedPlayerYaw(player) > 135 && fixedPlayerYaw(player) < 180.1f || fixedPlayerYaw(player) > -180.1f && fixedPlayerYaw(player) < -135)
                 return 1;
             if(fixedPlayerYaw(player) > -135 && fixedPlayerYaw(player) < -45)
                 return 2;

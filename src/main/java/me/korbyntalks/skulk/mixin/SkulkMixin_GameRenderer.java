@@ -66,7 +66,11 @@ public abstract class SkulkMixin_GameRenderer {
 
                     if(Config.GrabDebug() == 1) {
                         if(org.lwjgl.input.Keyboard.isKeyDown(Keyboard.KEY_K)) {
-                            Skulk.LOGGER.info("yaw: {} direction: {} fixed yaw: {}", player.yaw, PlayerDirection.direction(player), PlayerDirection.fixedPlayerYaw(player));
+                            Skulk.LOGGER.info("yaw: {} direction: {} fixed yaw: {}",
+                                    player.yaw,
+                                    PlayerDirection.direction(player),
+                                    PlayerDirection.fixedPlayerYaw(player)
+                            );
                             try {
                                 Thread.sleep(100L);
                             } catch (InterruptedException e) {

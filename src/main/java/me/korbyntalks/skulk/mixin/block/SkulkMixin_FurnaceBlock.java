@@ -25,7 +25,7 @@ public abstract class SkulkMixin_FurnaceBlock {
             return 5;
         }
 
-        return 2;
+        return metadata;
         // South: 3, North: 2, West: 4, East: 5
     }
 }
