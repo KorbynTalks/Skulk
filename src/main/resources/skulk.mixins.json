@@ -9,7 +9,8 @@
     "block.SkulkMixin_ChestBlock",
     "block.SkulkMixin_FurnaceBlock",
     "gui.SkulkMixin_AddConfigButton",
-    "gui.SkulkMixin_AddQuitGame"
+    "gui.SkulkMixin_AddQuitGame",
+    "gui.SkulkMixin_LoadWorldScreen"
   ],
   "injectors": {
     "defaultRequire": 1

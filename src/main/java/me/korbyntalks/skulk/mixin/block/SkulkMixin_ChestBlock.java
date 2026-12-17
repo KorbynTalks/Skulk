@@ -9,9 +9,7 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 
-import static me.korbyntalks.skulk.utils.BlockFaces.TOP;
-import static me.korbyntalks.skulk.utils.BlockFaces.BOTTOM;
-import static me.korbyntalks.skulk.utils.BlockFaces.faceTowardsPlayer;
+import static me.korbyntalks.skulk.utils.BlockFaces.*;
 
 @Mixin(ChestBlock.class)
 public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
@@ -24,7 +22,8 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
 
     /**
      * @author KorbynTalks
-     * @reason The original method was hilariously unoptimized. And trying to do as simple as making the chest point towards the player with Injects is very unfeasible. There isn't any reason to modify this either, unless you are doing what I am doing already.
+     * @reason The original method was hilariously unoptimized. And trying to do as simple as making the chest point towards the player with Injects is very unfeasible.
+     * There isn't any reason to modify this either, unless you are doing what I am doing already.
      */
     @Overwrite
     public final int getSprite(World world, int x, int y, int z, int face) {
@@ -40,14 +39,14 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
         }
         if(face == faceTowardsPlayer(world) && isDoubleChest(world, x, y, z)) {
             if(world.getBlock(x - 1, y, z) == this.id) {
-                return faceTowardsPlayer(world) == 3 ? this.sprite + 16 : this.sprite + 15;
+                return faceTowardsPlayer(world) == SOUTH ? this.sprite + 16 : this.sprite + 15; // Note to self: These are miniature if statements. ":" means else, "?" means; is it?
             } else if(world.getBlock(x, y, z + 1) == this.id) {
-                return faceTowardsPlayer(world) == 5 ? this.sprite + 16 : this.sprite + 15;
+                return faceTowardsPlayer(world) == EAST ? this.sprite + 16 : this.sprite + 15;
             }
             if(world.getBlock(x, y, z - 1) == this.id) {
-                return faceTowardsPlayer(world) == 5 ? this.sprite + 15 : this.sprite + 16;
+                return faceTowardsPlayer(world) == EAST ? this.sprite + 15 : this.sprite + 16;
             } else if(world.getBlock(x + 1, y, z) == this.id) {
-                return faceTowardsPlayer(world) == 3 ? this.sprite + 15 : this.sprite + 16;
+                return faceTowardsPlayer(world) == SOUTH ? this.sprite + 15 : this.sprite + 16;
             }
         }
 
