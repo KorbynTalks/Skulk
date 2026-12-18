@@ -5,7 +5,7 @@ import java.nio.file.Paths;
 
 public class WorkingDirectory {
     /**
-     * @return Current Working Directory for GetMinecraft.
+     * @return Returns Minecraft's current working directory as a Path.
      */
     public static Path Get() {
         return Paths.get(System.getProperty("user.dir"));

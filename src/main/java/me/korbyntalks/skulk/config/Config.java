@@ -22,44 +22,44 @@ public class Config {
     public static void initializeConfig() throws IOException {
         modConfigUtils.initializeModConfig(modName());
 
-        if(!modConfigUtils.ConfigValueExists(sensitivity, modName())) {
-            modConfigUtils.CreateConfigValue(sensitivity, modName());
+        if(!modConfigUtils.configValueExists(sensitivity, modName())) {
+            modConfigUtils.createConfigValue(sensitivity, modName());
         } else {
-            sensitivity = modConfigUtils.ReadConfigValue(sensitivity, modName());
+            sensitivity = modConfigUtils.readConfigValue(sensitivity, modName());
         }
 
-        if(!modConfigUtils.ConfigValueExists(improvedMouse, modName())) {
-            modConfigUtils.CreateConfigValue(improvedMouse, modName());
+        if(!modConfigUtils.configValueExists(improvedMouse, modName())) {
+            modConfigUtils.createConfigValue(improvedMouse, modName());
         } else {
-            improvedMouse = modConfigUtils.ReadConfigValue(improvedMouse, modName());
+            improvedMouse = modConfigUtils.readConfigValue(improvedMouse, modName());
         }
 
-        if(!modConfigUtils.ConfigValueExists(quitGameButtons, modName())) {
-            modConfigUtils.CreateConfigValue(quitGameButtons, modName());
+        if(!modConfigUtils.configValueExists(quitGameButtons, modName())) {
+            modConfigUtils.createConfigValue(quitGameButtons, modName());
         } else {
-            quitGameButtons = modConfigUtils.ReadConfigValue(quitGameButtons, modName());
+            quitGameButtons = modConfigUtils.readConfigValue(quitGameButtons, modName());
         }
 
-        if(!modConfigUtils.ConfigValueExists(betacraftProxy, modName())) {
-            modConfigUtils.CreateConfigValue(betacraftProxy, modName());
+        if(!modConfigUtils.configValueExists(betacraftProxy, modName())) {
+            modConfigUtils.createConfigValue(betacraftProxy, modName());
         } else {
-            betacraftProxy = modConfigUtils.ReadConfigValue(betacraftProxy, modName());
+            betacraftProxy = modConfigUtils.readConfigValue(betacraftProxy, modName());
         }
 
-        if(!modConfigUtils.ConfigValueExists(everlastingMusic, modName())) {
-            modConfigUtils.CreateConfigValue(everlastingMusic, modName());
+        if(!modConfigUtils.configValueExists(everlastingMusic, modName())) {
+            modConfigUtils.createConfigValue(everlastingMusic, modName());
         } else {
-            everlastingMusic = modConfigUtils.ReadConfigValue(everlastingMusic, modName());
+            everlastingMusic = modConfigUtils.readConfigValue(everlastingMusic, modName());
         }
 
-        if(!modConfigUtils.ConfigValueExists(debugMode, modName())) {
-            modConfigUtils.CreateConfigValue(debugMode, modName());
+        if(!modConfigUtils.configValueExists(debugMode, modName())) {
+            modConfigUtils.createConfigValue(debugMode, modName());
         } else {
-            debugMode = modConfigUtils.ReadConfigValue(debugMode, modName());
+            debugMode = modConfigUtils.readConfigValue(debugMode, modName());
         }
     }
 
-    public static double GrabSensitivity() {
+    public static double grabSensitivity() {
         double finalValue;
 
         try {
@@ -77,7 +77,7 @@ public class Config {
         return finalValue;
     }
 
-    public static int GrabImprovedMouse() {
+    public static int grabImprovedMouse() {
         int finalValue;
 
         try {
@@ -95,7 +95,7 @@ public class Config {
         return finalValue;
     }
 
-    public static int GrabQuitGameButtons() {
+    public static int grabQuitGameButtons() {
         int finalValue;
 
         try {
@@ -113,7 +113,7 @@ public class Config {
         return finalValue;
     }
 
-    public static int GrabBetacraftProxy() {
+    public static int grabBetacraftProxy() {
         int finalValue;
 
         try {
@@ -131,7 +131,7 @@ public class Config {
         return finalValue;
     }
 
-    public static int GrabEverlastingMusic() {
+    public static int grabEverlastingMusic() {
         int finalValue;
 
         try {
@@ -149,7 +149,7 @@ public class Config {
         return finalValue;
     }
 
-    public static int GrabDebug() {
+    public static int grabDebug() {
         int finalValue;
 
         try {

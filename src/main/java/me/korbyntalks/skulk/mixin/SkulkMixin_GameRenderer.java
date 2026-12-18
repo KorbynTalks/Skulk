@@ -36,12 +36,12 @@ public abstract class SkulkMixin_GameRenderer {
     protected final Thread mouseThread = new Thread(() -> {
         Thread.currentThread().setName("mouseThread");
 
-        if (Config.GrabDebug() == 1) {
+        if (Config.grabDebug() == 1) {
             Skulk.LOGGER.info("{} started.", Thread.currentThread().getName());
         }
 
         while(!Thread.currentThread().isInterrupted()) {
-            if (Config.GrabImprovedMouse() == 1) {
+            if (Config.grabImprovedMouse() == 1) {
                 if(minecraft.world == null) {
                     player = null;
                 }
@@ -55,8 +55,8 @@ public abstract class SkulkMixin_GameRenderer {
                         player = minecraft.player;
                     }
 
-                    player.yaw = (float)(player.yaw + Mouse.getDX() * Config.GrabSensitivity());
-                    player.pitch = (float)(player.pitch - Mouse.getDY() * invert() * Config.GrabSensitivity());
+                    player.yaw = (float)(player.yaw + Mouse.getDX() * Config.grabSensitivity());
+                    player.pitch = (float)(player.pitch - Mouse.getDY() * invert() * Config.grabSensitivity());
 
                     if(player.pitch < -90.0f) {
                         player.pitch = -90.0f;
@@ -64,8 +64,8 @@ public abstract class SkulkMixin_GameRenderer {
                         player.pitch = 90.0f;
                     }
 
-                    if(Config.GrabDebug() == 1) {
-                        if(org.lwjgl.input.Keyboard.isKeyDown(Keyboard.KEY_K)) {
+                    if(Config.grabDebug() == 1) {
+                        if(org.lwjgl.input.Keyboard.isKeyDown(Keyboard.KEY_Y)) {
                             Skulk.LOGGER.info("yaw: {} direction: {} fixed yaw: {}",
                                     player.yaw,
                                     PlayerDirection.direction(player),
@@ -101,7 +101,7 @@ public abstract class SkulkMixin_GameRenderer {
             this.minecraft.pauseGame();
         }
 
-        if(Config.GrabImprovedMouse() == 1) {
+        if(Config.grabImprovedMouse() == 1) {
             if(!mouseThread.isAlive()) {
                 mouseThread.start();
             }
@@ -114,8 +114,8 @@ public abstract class SkulkMixin_GameRenderer {
 
                 player = minecraft.player;
 
-                player.yaw = (float)(player.yaw + mouseX * Config.GrabSensitivity());
-                player.pitch = (float)(player.pitch + mouseY * invert() * Config.GrabSensitivity());
+                player.yaw = (float)(player.yaw + mouseX * Config.grabSensitivity());
+                player.pitch = (float)(player.pitch + mouseY * invert() * Config.grabSensitivity());
 
                 if(player.pitch < -90.0f) {
                     player.pitch = -90.0f;

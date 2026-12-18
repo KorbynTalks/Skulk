@@ -23,8 +23,8 @@ public class Skulk implements ModInitializer {
             throw new RuntimeException(e);
         }
 
-        if (Config.GrabBetacraftProxy() == 1) {
-            if(Config.GrabDebug() == 1) {
+        if (Config.grabBetacraftProxy() == 1) {
+            if(Config.grabDebug() == 1) {
                 Skulk.LOGGER.info("Using Betacraft Proxy.");
             }
 

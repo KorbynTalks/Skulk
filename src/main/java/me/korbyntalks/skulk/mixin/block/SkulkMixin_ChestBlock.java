@@ -1,6 +1,5 @@
 package me.korbyntalks.skulk.mixin.block;
 
-import me.korbyntalks.skulk.Skulk;
 import net.minecraft.block.BlockWithBlockEntity;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.block.material.Material;

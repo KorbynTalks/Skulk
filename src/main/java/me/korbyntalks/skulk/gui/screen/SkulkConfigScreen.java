@@ -31,14 +31,14 @@ public final class SkulkConfigScreen extends Screen {
     private void toggleIntConfig(int confSettingInt, String confSetting) {
         if(confSettingInt == 0) {
             try {
-                modConfigUtils.WriteConfigValue(confSetting, 1, Skulk.MOD_ID);
+                modConfigUtils.writeConfigValue(confSetting, 1, Skulk.MOD_ID);
                 Config.initializeConfig();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
         } else {
             try {
-                modConfigUtils.WriteConfigValue(confSetting, 0, Skulk.MOD_ID);
+                modConfigUtils.writeConfigValue(confSetting, 0, Skulk.MOD_ID);
                 Config.initializeConfig();
             } catch (IOException e) {
                 throw new RuntimeException(e);
@@ -54,14 +54,14 @@ public final class SkulkConfigScreen extends Screen {
         this.buttons.add(new OptionButtonWidget(2, this.width / 2 + 5, this.height / 6, showONorOFFInsteadOfNumbers(Config.everlastingMusic)));
         this.buttons.add(new OptionButtonWidget(3, this.width / 2 - 155, this.height / 6 + 24, showONorOFFInsteadOfNumbers(Config.quitGameButtons)));
         this.buttons.add(new OptionButtonWidget(4, this.width / 2 + 5, this.height / 6 + 24, showONorOFFInsteadOfNumbers(Config.betacraftProxy)));
-        this.buttons.add(new OptionButtonWidget(5, this.width / 2 - 155, this.height / 6 + 48, "Sensitivity: " + Config.GrabSensitivity()));
+        this.buttons.add(new OptionButtonWidget(5, this.width / 2 - 155, this.height / 6 + 48, "Sensitivity: " + Config.grabSensitivity()));
         this.buttons.add(new AdjustableButtonWidget(5, this.width / 2 - 155, this.height / 6 + 70, 75, 20, "Increase +.05"));
         this.buttons.add(new AdjustableButtonWidget(5, this.width / 2 - 79, this.height / 6 + 70, 75, 20, "Decrease -.05"));
     }
 
-    private void SetSensitivityPreset(double finalValue, ButtonWidget button, String presetName) {
+    private void setSensitivityPreset(double finalValue, ButtonWidget button, String presetName) {
         try {
-            modConfigUtils.WriteConfigValue(Config.sensitivity, finalValue, Skulk.MOD_ID);
+            modConfigUtils.writeConfigValue(Config.sensitivity, finalValue, Skulk.MOD_ID);
             Config.initializeConfig();
             button.message = "Sensitivity: " + presetName;
         } catch (IOException e) {
@@ -77,22 +77,22 @@ public final class SkulkConfigScreen extends Screen {
 
         switch (button.id) {
             case 1:
-                toggleIntConfig(Config.GrabImprovedMouse(), Config.improvedMouse);
+                toggleIntConfig(Config.grabImprovedMouse(), Config.improvedMouse);
                 button.message = showONorOFFInsteadOfNumbers(Config.improvedMouse);
                 break;
 
             case 2:
-                toggleIntConfig(Config.GrabEverlastingMusic(), Config.everlastingMusic);
+                toggleIntConfig(Config.grabEverlastingMusic(), Config.everlastingMusic);
                 button.message = showONorOFFInsteadOfNumbers(Config.everlastingMusic);
                 break;
 
             case 3:
-                toggleIntConfig(Config.GrabQuitGameButtons(), Config.quitGameButtons);
+                toggleIntConfig(Config.grabQuitGameButtons(), Config.quitGameButtons);
                 button.message = showONorOFFInsteadOfNumbers(Config.quitGameButtons);
                 break;
 
             case 4:
-                toggleIntConfig(Config.GrabBetacraftProxy(), Config.betacraftProxy);
+                toggleIntConfig(Config.grabBetacraftProxy(), Config.betacraftProxy);
                 button.message = showONorOFFInsteadOfNumbers(Config.betacraftProxy);
                 break;
         }
@@ -103,7 +103,7 @@ public final class SkulkConfigScreen extends Screen {
 
             if(Objects.equals(button.message, "Increase +.05")) {
                 try {
-                    value = Config.GrabSensitivity() + 0.05;
+                    value = Config.grabSensitivity() + 0.05;
 
                     DecimalFormat decimalFormat = new DecimalFormat("0.##");
                     finalValue = Double.parseDouble(decimalFormat.format(value).replace(",", "."));
@@ -112,15 +112,15 @@ public final class SkulkConfigScreen extends Screen {
                         finalValue = 2.00;
                     }
 
-                    modConfigUtils.WriteConfigValue(Config.sensitivity, finalValue, Skulk.MOD_ID);
+                    modConfigUtils.writeConfigValue(Config.sensitivity, finalValue, Skulk.MOD_ID);
                     Config.initializeConfig();
-                    this.buttons.set(5, new OptionButtonWidget(5, this.width / 2 - 155, this.height / 6 + 48, "Sensitivity: " + Config.GrabSensitivity()));
+                    this.buttons.set(5, new OptionButtonWidget(5, this.width / 2 - 155, this.height / 6 + 48, "Sensitivity: " + Config.grabSensitivity()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
             } else if(Objects.equals(button.message, "Decrease -.05")) {
                 try {
-                    value = Config.GrabSensitivity() - 0.05;
+                    value = Config.grabSensitivity() - 0.05;
 
                     DecimalFormat decimalFormat = new DecimalFormat("0.##");
                     finalValue = Double.parseDouble(decimalFormat.format(value).replace(",", "."));
@@ -129,9 +129,9 @@ public final class SkulkConfigScreen extends Screen {
                         finalValue = 0.05;
                     }
 
-                    modConfigUtils.WriteConfigValue(Config.sensitivity, finalValue, Skulk.MOD_ID);
+                    modConfigUtils.writeConfigValue(Config.sensitivity, finalValue, Skulk.MOD_ID);
                     Config.initializeConfig();
-                    this.buttons.set(5, new OptionButtonWidget(5, this.width / 2 - 155, this.height / 6 + 48, "Sensitivity: " + Config.GrabSensitivity()));
+                    this.buttons.set(5, new OptionButtonWidget(5, this.width / 2 - 155, this.height / 6 + 48, "Sensitivity: " + Config.grabSensitivity()));
                 } catch (IOException e) {
                     throw new RuntimeException(e);
                 }
@@ -139,32 +139,32 @@ public final class SkulkConfigScreen extends Screen {
                 switch (preset) {
                     case 1:
                         preset++;
-                        SetSensitivityPreset(2.00, button, "HYPERSPEED!!!");
+                        setSensitivityPreset(2.00, button, "HYPERSPEED!!!");
                         break;
 
                     case 2:
                         preset++;
-                        SetSensitivityPreset(1.00, button, "Fast");
+                        setSensitivityPreset(1.00, button, "Fast");
                         break;
 
                     case 3:
                         preset++;
-                        SetSensitivityPreset(0.25, button, "Normal");
+                        setSensitivityPreset(0.25, button, "Normal");
                         break;
 
                     case 4:
                         preset++;
-                        SetSensitivityPreset(0.15, button, "Slowed");
+                        setSensitivityPreset(0.15, button, "Slowed");
                         break;
 
                     case 5:
                         preset++;
-                        SetSensitivityPreset(0.01, button, "*yawn*");
+                        setSensitivityPreset(0.01, button, "*yawn*");
                         break;
 
                     default:
                         preset = 2;
-                        SetSensitivityPreset(2.00, button, "HYPERSPEED!!!");
+                        setSensitivityPreset(2.00, button, "HYPERSPEED!!!");
                 }
             }
         }

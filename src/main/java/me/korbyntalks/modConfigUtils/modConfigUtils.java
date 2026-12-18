@@ -25,10 +25,10 @@ public class modConfigUtils {
     }
 
     public static void initializeModConfig(String modName) {
-        CreateConfig(modName);
+        createConfig(modName);
     }
 
-    private static void CreateConfig(String modName) {
+    private static void createConfig(String modName) {
         if(Files.notExists(modConfigPath(modName))) {
             LOGGER.info("a Config file for Mod {} does not exist! Creating.", modName);
             // Searching for the Config file that doesn't exist. *Easter Egg Found!*
@@ -43,12 +43,12 @@ public class modConfigUtils {
     /**
      * Creates a Config value. If it already exists inside the Config file, it will do nothing,
      * however you should probably check if it is there with
-     * {@link modConfigUtils#ConfigValueExists(String, String)} to prevent Log Spam.
+     * {@link modConfigUtils#configValueExists(String, String)} to prevent Log Spam.
      * @param value The value to create.
      * @param modName Your Mod's ID.
      * @throws IOException if the Config file could not be read for whatever reason.
      */
-    public static void CreateConfigValue(String value, String modName) throws IOException {
+    public static void createConfigValue(String value, String modName) throws IOException {
         if(!Files.readAllLines(modConfigPath(modName)).toString().contains(value.replaceAll("[\\d.]", ""))) {
             try (FileWriter writer = new FileWriter(modConfigPath(modName).toFile(), true);
                  BufferedWriter out = new BufferedWriter(writer)) {
@@ -78,7 +78,7 @@ public class modConfigUtils {
      * @return The full line for the Config value you wanted to read, straight from the file.
      * @throws IOException if the Config file could not be read for whatever reason.
      */
-    public static String ReadConfigValue(String value, String modName) throws IOException {
+    public static String readConfigValue(String value, String modName) throws IOException {
         Object finalValue;
 
         Optional<String> foundValue = Files.lines(modConfigPath(modName))
@@ -106,14 +106,14 @@ public class modConfigUtils {
      * This is useful for in-game Config screens.
      * <p>
      *     Please note,
-     *     you may have to run {@link modConfigUtils#ReadConfigValue(String, String)} for your value again to see the changes.
+     *     you may have to run {@link modConfigUtils#readConfigValue(String, String)} for your value again to see the changes.
      * </p>
      * @param value The value you want changed.
      * @param newValue The value you wish to set.
      * @param modName Your Mod's ID.
      * @throws IOException if the Config file could not be read for whatever reason.
      */
-    public static void WriteConfigValue(String value, Object newValue, String modName) throws IOException {
+    public static void writeConfigValue(String value, Object newValue, String modName) throws IOException {
         Optional<String> foundValue = Files.lines(modConfigPath(modName))
                 .filter(line -> line.contains(value.replaceAll("[\\d.]", ""))).findFirst();
         if(foundValue.isPresent()) {
@@ -136,7 +136,7 @@ public class modConfigUtils {
      * @throws IOException if the Config file could not be read for whatever reason.
      */
     @SuppressWarnings("BooleanMethodIsAlwaysInverted")
-    public static boolean ConfigValueExists(String value, String modName) throws IOException {
+    public static boolean configValueExists(String value, String modName) throws IOException {
         return Files.readAllLines(modConfigPath(modName)).toString().contains(value.replaceAll("[\\d.]", ""));
     }
 }
