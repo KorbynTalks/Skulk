@@ -33,9 +33,12 @@ public class modConfigUtils {
             LOGGER.info("a Config file for Mod {} does not exist! Creating.", modName);
             // Searching for the Config file that doesn't exist. *Easter Egg Found!*
             try {
+                if(Files.notExists(Paths.get(WorkingDirectory.Get() + "/config/"))) {
+                    Files.createDirectory(Paths.get(WorkingDirectory.Get() + "/config/"));
+                }
                 Files.createFile(modConfigPath(modName));
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                LOGGER.warn("Something went wrong when creating the Config File! {}", String.valueOf(e));
             }
         }
     }
