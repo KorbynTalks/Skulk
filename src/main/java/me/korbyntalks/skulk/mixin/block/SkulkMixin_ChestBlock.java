@@ -27,10 +27,10 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
     boolean neighborChanged = false;
 
     @Unique
-    int initialPlacement = 0;
+    int initialFace = NORTH;
 
     @Unique
-    int initialFace = NORTH;
+    boolean finishedFirstPlacement = false;
 
     /**
      * @author KorbynTalks
@@ -46,25 +46,27 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
             return this.sprite - 1;
         }
 
-        if(initialPlacement == 0) {
-            if(face == faceTowardsPlayer(world) && !isDoubleChest(world, x, y, z)) {
-                initialFace = face;
-                return this.sprite + 1;
+        if(face == faceTowardsPlayer(world) && !isDoubleChest(world, x, y, z) && !finishedFirstPlacement) {
+            finishedFirstPlacement = true;
+
+            initialFace = face;
+            return this.sprite + 1;
+        }
+
+        if(face == faceTowardsPlayer(world) && isDoubleChest(world, x, y, z)) {
+            if(world.getBlock(x - 1, y, z) == this.id) {
+                return faceTowardsPlayer(world) == SOUTH ? this.sprite + 16 : this.sprite + 15;
+            } else if(world.getBlock(x, y, z + 1) == this.id) {
+                return faceTowardsPlayer(world) == EAST ? this.sprite + 16 : this.sprite + 15;
             }
-            if(face == faceTowardsPlayer(world) && isDoubleChest(world, x, y, z)) {
-                if(world.getBlock(x - 1, y, z) == this.id) {
-                    return faceTowardsPlayer(world) == SOUTH ? this.sprite + 16 : this.sprite + 15;
-                } else if(world.getBlock(x, y, z + 1) == this.id) {
-                    return faceTowardsPlayer(world) == EAST ? this.sprite + 16 : this.sprite + 15;
-                }
-                if(world.getBlock(x, y, z - 1) == this.id) {
-                    return faceTowardsPlayer(world) == EAST ? this.sprite + 15 : this.sprite + 16;
-                } else if(world.getBlock(x + 1, y, z) == this.id) {
-                    return faceTowardsPlayer(world) == SOUTH ? this.sprite + 15 : this.sprite + 16;
-                }
+            if(world.getBlock(x, y, z - 1) == this.id) {
+                return faceTowardsPlayer(world) == EAST ? this.sprite + 15 : this.sprite + 16;
+            } else if(world.getBlock(x + 1, y, z) == this.id) {
+                return faceTowardsPlayer(world) == SOUTH ? this.sprite + 15 : this.sprite + 16;
             }
-            initialPlacement++;
-        } else if(neighborChanged) {
+        }
+
+        if(neighborChanged) {
             if(face == faceTowardsPlayer(world) && !isDoubleChest(world, x, y, z)) {
                 return this.sprite + 1;
             }

@@ -91,7 +91,7 @@ public abstract class SkulkMixin_GameRenderer {
      * @author korbyntalks
      * @reason There are unused stuff in the unmodified method that probably wastes some resources, negligible amounts, but I don't care.
      * I don't want a block game using resources that it is not using.
-     * There isn't any reason to modify this method except for fixing the weird mouse behaviour and this mod does that already.
+     * There isn't any reason to modify this method except for fixing the weird mouse behavior and this mod does that already.
      *
      * Thread.yield() is also useless so that is removed too.
      */

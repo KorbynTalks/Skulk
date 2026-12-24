@@ -20,7 +20,7 @@ public class Skulk implements ModInitializer {
         try {
             Config.initializeConfig();
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            LOGGER.warn("Something went wrong when Initializing the Config. Using default values.");
         }
 
         if (Config.grabBetacraftProxy() == 1) {
