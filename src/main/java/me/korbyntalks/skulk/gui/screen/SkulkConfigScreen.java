@@ -54,6 +54,7 @@ public final class SkulkConfigScreen extends Screen {
         this.buttons.add(new OptionButtonWidget(2, this.width / 2 + 5, this.height / 6, showONorOFFInsteadOfNumbers(Config.everlastingMusic)));
         this.buttons.add(new OptionButtonWidget(3, this.width / 2 - 155, this.height / 6 + 24, showONorOFFInsteadOfNumbers(Config.quitGameButtons)));
         this.buttons.add(new OptionButtonWidget(4, this.width / 2 + 5, this.height / 6 + 24, showONorOFFInsteadOfNumbers(Config.betacraftProxy)));
+        this.buttons.add(new OptionButtonWidget(6, this.width / 2 + 5, this.height / 6 + 48, showONorOFFInsteadOfNumbers(Config.blockRotation)));
         this.buttons.add(new OptionButtonWidget(5, this.width / 2 - 155, this.height / 6 + 48, "Sensitivity: " + Config.grabSensitivity()));
         this.buttons.add(new AdjustableButtonWidget(5, this.width / 2 - 155, this.height / 6 + 70, 75, 20, "Increase +.05"));
         this.buttons.add(new AdjustableButtonWidget(5, this.width / 2 - 79, this.height / 6 + 70, 75, 20, "Decrease -.05"));
@@ -94,6 +95,11 @@ public final class SkulkConfigScreen extends Screen {
             case 4:
                 toggleIntConfig(Config.grabBetacraftProxy(), Config.betacraftProxy);
                 button.message = showONorOFFInsteadOfNumbers(Config.betacraftProxy);
+                break;
+
+            case 6:
+                toggleIntConfig(Config.grabBlockRotation(), Config.blockRotation);
+                button.message = showONorOFFInsteadOfNumbers(Config.blockRotation);
                 break;
         }
 

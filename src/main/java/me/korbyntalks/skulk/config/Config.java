@@ -12,12 +12,11 @@ public class Config {
     public static String quitGameButtons = new Value().ConfValue("Quit Game Buttons", 1);
     public static String betacraftProxy = new Value().ConfValue("Betacraft Proxy", 1);
     public static String everlastingMusic = new Value().ConfValue("Music Fade Out Fix", 1);
+    public static String blockRotation = new Value().ConfValue("Blocks Point Toward You", 0);
     public static String debugMode = new Value().ConfValue("debug", 0);
 
     @SuppressWarnings("SameReturnValue")
-    static String modName() {
-        return Skulk.MOD_ID;
-    }
+    static String modName() { return Skulk.MOD_ID; }
 
     public static void initializeConfig() throws IOException {
         modConfigUtils.initializeModConfig(modName());
@@ -50,6 +49,12 @@ public class Config {
             modConfigUtils.createConfigValue(everlastingMusic, modName());
         } else {
             everlastingMusic = modConfigUtils.readConfigValue(everlastingMusic, modName());
+        }
+
+        if(!modConfigUtils.configValueExists(blockRotation, modName())) {
+            modConfigUtils.createConfigValue(blockRotation, modName());
+        } else {
+            blockRotation = modConfigUtils.readConfigValue(blockRotation, modName());
         }
 
         if(!modConfigUtils.configValueExists(debugMode, modName())) {
@@ -136,6 +141,24 @@ public class Config {
 
         try {
             finalValue = Integer.parseInt(everlastingMusic.replaceAll("[^0-9]", ""));
+        } catch (NumberFormatException e) {
+            finalValue = 1;
+        }
+
+        if(finalValue > 1) {
+            finalValue = 1;
+        } else if(finalValue < 0) {
+            finalValue = 0;
+        }
+
+        return finalValue;
+    }
+
+    public static int grabBlockRotation() {
+        int finalValue;
+
+        try {
+            finalValue = Integer.parseInt(blockRotation.replaceAll("[^0-9]", ""));
         } catch (NumberFormatException e) {
             finalValue = 1;
         }

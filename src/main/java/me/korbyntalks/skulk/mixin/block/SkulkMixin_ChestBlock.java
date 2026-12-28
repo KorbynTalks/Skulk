@@ -1,5 +1,7 @@
 package me.korbyntalks.skulk.mixin.block;
 
+import me.korbyntalks.skulk.config.Config;
+import net.minecraft.block.Block;
 import net.minecraft.block.BlockWithBlockEntity;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.block.material.Material;
@@ -28,13 +30,34 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
 
     @Unique
     private static void updateFacing(World world, int x, int y, int z) {
-        world.setBlockMetadata(x, y, z, faceTowardsPlayer(world));
+        int nearBlockmZ = world.getBlock(x, y, z - 1);
+        int nearBlockpZ = world.getBlock(x, y, z + 1);
+        int nearBlockmX = world.getBlock(x - 1, y, z);
+        int nearBlockpX = world.getBlock(x + 1, y, z);
+        byte direction = 3;
+        if (Block.IS_SOLID[nearBlockpZ] && !Block.IS_SOLID[nearBlockmZ]) {
+            direction = 2;
+        }
+
+        if (Block.IS_SOLID[nearBlockmX] && !Block.IS_SOLID[nearBlockpX]) {
+            direction = 5;
+        }
+
+        if (Block.IS_SOLID[nearBlockpX] && !Block.IS_SOLID[nearBlockmX]) {
+            direction = 4;
+        }
+
+        if(Config.grabBlockRotation() == 1) {
+            direction = (byte)faceTowardsPlayer(world);
+        }
+
+        world.setBlockMetadata(x, y, z, direction);
     }
 
     /**
      * @author KorbynTalks
-     * @reason The original method was hilariously unoptimized, and trying to do as simple as making the chest point towards the player with Injects is very unfeasible.
-     * There isn't any reason to modify this either, unless you are doing what I am doing already.
+     * @reason The original method was completely unreadable to me,
+     * so I could not find a spot where I can do the modifications I want.
      */
     @Overwrite
     public final int getSprite(World world, int x, int y, int z, int face) {
