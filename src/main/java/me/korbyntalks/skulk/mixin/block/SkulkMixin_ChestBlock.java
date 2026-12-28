@@ -1,6 +1,5 @@
 package me.korbyntalks.skulk.mixin.block;
 
-import me.korbyntalks.skulk.Skulk;
 import net.minecraft.block.BlockWithBlockEntity;
 import net.minecraft.block.ChestBlock;
 import net.minecraft.block.material.Material;
@@ -9,8 +8,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
-
-import java.util.Arrays;
 
 import static me.korbyntalks.skulk.utils.BlockFaces.*;
 
@@ -24,13 +21,18 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
     }
 
     @Unique
-    boolean neighborChanged = false;
+    boolean chestPlacedNearby = false;
+
+    @Override
+    public final void onAdded(World world, int x, int y, int z) {
+        super.onAdded(world, x, y, z);
+        updateFacing(world, x, y, z);
+    }
 
     @Unique
-    int initialFace = NORTH;
-
-    @Unique
-    boolean finishedFirstPlacement = false;
+    private static void updateFacing(World world, int x, int y, int z) {
+        world.setBlockMetadata(x, y, z, faceTowardsPlayer(world));
+    }
 
     /**
      * @author KorbynTalks
@@ -41,51 +43,34 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
     public final int getSprite(World world, int x, int y, int z, int face) {
         if(face == TOP) {
             return this.sprite - 1;
-        }
-        if(face == BOTTOM) {
+        } else if(face == BOTTOM) {
             return this.sprite - 1;
-        }
-
-        if(face == faceTowardsPlayer(world) && !isDoubleChest(world, x, y, z) && !finishedFirstPlacement) {
-            finishedFirstPlacement = true;
-
-            initialFace = face;
-            return this.sprite + 1;
-        }
-
-        if(face == faceTowardsPlayer(world) && isDoubleChest(world, x, y, z)) {
-            if(world.getBlock(x - 1, y, z) == this.id) {
-                return faceTowardsPlayer(world) == SOUTH ? this.sprite + 16 : this.sprite + 15;
-            } else if(world.getBlock(x, y, z + 1) == this.id) {
-                return faceTowardsPlayer(world) == EAST ? this.sprite + 16 : this.sprite + 15;
+        } else {
+            byte var6;
+            if((var6 = world.getBlockMetadata(x, y, z)) == 0) {
+                updateFacing(world, x, y, z);
+                var6 = world.getBlockMetadata(x, y, z);
             }
-            if(world.getBlock(x, y, z - 1) == this.id) {
-                return faceTowardsPlayer(world) == EAST ? this.sprite + 15 : this.sprite + 16;
-            } else if(world.getBlock(x + 1, y, z) == this.id) {
-                return faceTowardsPlayer(world) == SOUTH ? this.sprite + 15 : this.sprite + 16;
+
+            if(face != var6) {
+                return this.sprite;
+            } else {
+                return this.isDoubleChest(world, x, y, z) ? doubleChestSprite(world, x, y, z) : this.sprite + 1;
             }
         }
+    }
 
-        if(neighborChanged) {
-            if(face == faceTowardsPlayer(world) && !isDoubleChest(world, x, y, z)) {
-                return this.sprite + 1;
-            }
-            if(face == faceTowardsPlayer(world) && isDoubleChest(world, x, y, z)) {
-                if(world.getBlock(x - 1, y, z) == this.id) {
-                    return faceTowardsPlayer(world) == SOUTH ? this.sprite + 16 : this.sprite + 15;
-                } else if(world.getBlock(x, y, z + 1) == this.id) {
-                    return faceTowardsPlayer(world) == EAST ? this.sprite + 16 : this.sprite + 15;
-                }
-                if(world.getBlock(x, y, z - 1) == this.id) {
-                    return faceTowardsPlayer(world) == EAST ? this.sprite + 15 : this.sprite + 16;
-                } else if(world.getBlock(x + 1, y, z) == this.id) {
-                    return faceTowardsPlayer(world) == SOUTH ? this.sprite + 15 : this.sprite + 16;
-                }
-            }
-            neighborChanged = false;
+    @Unique
+    private int doubleChestSprite(World world, int x, int y, int z) {
+        if(world.getBlock(x - 1, y, z) == this.id) {
+            return faceTowardsPlayer(world) == SOUTH ? this.sprite + 16 : this.sprite + 15;
+        } else if(world.getBlock(x, y, z + 1) == this.id) {
+            return faceTowardsPlayer(world) == EAST ? this.sprite + 16 : this.sprite + 15;
         }
-        if(face == initialFace) {
-            return this.sprite + 1;
+        if(world.getBlock(x, y, z - 1) == this.id) {
+            return faceTowardsPlayer(world) == EAST ? this.sprite + 15 : this.sprite + 16;
+        } else if(world.getBlock(x + 1, y, z) == this.id) {
+            return faceTowardsPlayer(world) == SOUTH ? this.sprite + 15 : this.sprite + 16;
         }
 
         return this.sprite;
@@ -94,16 +79,8 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
     @Override
     @Unique
     public void neighborChanged(World world, int x, int y, int z, int neighborBlock) {
-        Skulk.LOGGER.info("Neighbor changed");
         if(neighborBlock == this.id) {
-            neighborChanged = true;
+            chestPlacedNearby = true;
         }
     }
-//    @Override
-//    @Unique
-//    public void onRemoved(World world, int x, int y, int z) {
-//        if(isDoubleChest(world, x, y, z)) {
-//            initialPlacement = 0;
-//        }
-//    }
 }

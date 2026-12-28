@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin;
+package me.korbyntalks.skulk.mixin.render;
 
 import me.korbyntalks.skulk.Skulk;
 import me.korbyntalks.skulk.config.Config;
@@ -47,7 +47,7 @@ public abstract class SkulkMixin_GameRenderer {
                 }
 
                 if (minecraft.screen == null) {
-                    if(!org.lwjgl.input.Mouse.isGrabbed()) {
+                    if(!org.lwjgl.input.Mouse.isGrabbed() && Display.isActive()) {
                         org.lwjgl.input.Mouse.setGrabbed(true);
                     }
 

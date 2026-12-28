@@ -10,7 +10,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-@Mixin(value = OptionsScreen.class)
+@Mixin(OptionsScreen.class)
 public class SkulkMixin_AddConfigButton extends Screen {
     @SuppressWarnings("unchecked")
     @Inject(method = "init", at = @At(value = "HEAD"))
