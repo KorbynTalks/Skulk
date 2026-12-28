@@ -24,7 +24,6 @@ public abstract class SkulkMixin_Minecraft {
 
     @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lorg/lwjgl/input/Keyboard;destroy()V"))
     private void fullyShutdown(CallbackInfo ci) {
-        Display.destroy();
         System.exit(0);
     }
 }
