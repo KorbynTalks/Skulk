@@ -20,9 +20,6 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
         super(i, material);
     }
 
-    @Unique
-    boolean chestPlacedNearby = false;
-
     @Override
     public final void onAdded(World world, int x, int y, int z) {
         super.onAdded(world, x, y, z);
@@ -36,7 +33,7 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
 
     /**
      * @author KorbynTalks
-     * @reason The original method was hilariously unoptimized. And trying to do as simple as making the chest point towards the player with Injects is very unfeasible.
+     * @reason The original method was hilariously unoptimized, and trying to do as simple as making the chest point towards the player with Injects is very unfeasible.
      * There isn't any reason to modify this either, unless you are doing what I am doing already.
      */
     @Overwrite
@@ -46,41 +43,78 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
         } else if(face == BOTTOM) {
             return this.sprite - 1;
         } else {
-            byte var6;
-            if((var6 = world.getBlockMetadata(x, y, z)) == 0) {
+            byte b;
+            if((b = world.getBlockMetadata(x, y, z)) == 0) {
                 updateFacing(world, x, y, z);
-                var6 = world.getBlockMetadata(x, y, z);
+                b = world.getBlockMetadata(x, y, z);
+            }
+            byte backFace;
+            if(b == NORTH) {
+                backFace = (byte)(b + 1);
+            } else if(b == SOUTH) {
+                backFace = (byte)(b - 1);
+            } else if(b == WEST) {
+                backFace = (byte)(b + 1);
+            } else {
+                backFace = (byte)(b - 1);
             }
 
-            if(face != var6) {
+            if(face == backFace) {
+                if(this.isDoubleChest(world, x, y, z)) {
+                    if(world.getBlock(x + 1, y, z) == this.id) {
+                        return world.getBlockMetadata(x, y, z) == NORTH ? this.sprite + 31 : this.sprite + 32;
+                    } else if(world.getBlock(x - 1, y, z) == this.id) {
+                        return world.getBlockMetadata(x, y, z) == NORTH ? this.sprite + 32 : this.sprite + 31;
+                    }
+                    if(world.getBlock(x, y, z + 1) == this.id) {
+                        return world.getBlockMetadata(x, y, z) == EAST ? this.sprite + 31 : this.sprite + 32;
+                    } else if(world.getBlock(x, y, z - 1) == this.id) {
+                        return world.getBlockMetadata(x, y, z) == EAST ? this.sprite + 32 : this.sprite + 31;
+                    }
+                }
+                return this.sprite;
+            }
+
+            if(face != b) {
                 return this.sprite;
             } else {
-                return this.isDoubleChest(world, x, y, z) ? doubleChestSprite(world, x, y, z) : this.sprite + 1;
+                if(this.isDoubleChest(world, x, y, z)) {
+                    checkIfRotationsAreDifferent(world, x, y, z);
+                    return doubleChestSprite(world, x, y, z, face);
+                }
+                return this.sprite + 1;
             }
         }
     }
 
     @Unique
-    private int doubleChestSprite(World world, int x, int y, int z) {
+    private void checkIfRotationsAreDifferent(World world, int x, int y, int z) {
+        // These statements literally go off-screen for me 💀 but they make sense (to me) so don't touch!
+        if (world.getBlockMetadata(x, y, z) != world.getBlockMetadata(x + 1, y, z) && world.getBlock(x + 1, y, z) == this.id) {
+            world.setBlockMetadata(x, y, z, world.getBlockMetadata(x + 1, y, z));
+        } else if(world.getBlockMetadata(x, y, z) != world.getBlockMetadata(x - 1, y, z) && world.getBlock(x - 1, y, z) == this.id) {
+            world.setBlockMetadata(x, y, z, world.getBlockMetadata(x - 1, y, z));
+        }
+        if (world.getBlockMetadata(x, y, z) != world.getBlockMetadata(x, y, z + 1) && world.getBlock(x, y, z + 1) == this.id) {
+            world.setBlockMetadata(x, y, z, world.getBlockMetadata(x, y, z + 1));
+        } else if(world.getBlockMetadata(x, y, z) != world.getBlockMetadata(x, y, z - 1) && world.getBlock(x, y, z - 1) == this.id) {
+            world.setBlockMetadata(x, y, z, world.getBlockMetadata(x, y, z - 1));
+        }
+    }
+
+    @Unique
+    private int doubleChestSprite(World world, int x, int y, int z, int face) {
         if(world.getBlock(x - 1, y, z) == this.id) {
-            return faceTowardsPlayer(world) == SOUTH ? this.sprite + 16 : this.sprite + 15;
+            return face == SOUTH ? this.sprite + 16 : this.sprite + 15;
         } else if(world.getBlock(x, y, z + 1) == this.id) {
-            return faceTowardsPlayer(world) == EAST ? this.sprite + 16 : this.sprite + 15;
+            return face == WEST ? this.sprite + 15 : this.sprite + 16;
         }
         if(world.getBlock(x, y, z - 1) == this.id) {
-            return faceTowardsPlayer(world) == EAST ? this.sprite + 15 : this.sprite + 16;
+            return face == WEST ? this.sprite + 16 : this.sprite + 15;
         } else if(world.getBlock(x + 1, y, z) == this.id) {
-            return faceTowardsPlayer(world) == SOUTH ? this.sprite + 15 : this.sprite + 16;
+            return face == SOUTH ? this.sprite + 15 : this.sprite + 16;
         }
 
         return this.sprite;
-    }
-
-    @Override
-    @Unique
-    public void neighborChanged(World world, int x, int y, int z, int neighborBlock) {
-        if(neighborBlock == this.id) {
-            chestPlacedNearby = true;
-        }
     }
 }
