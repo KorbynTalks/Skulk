@@ -3,14 +3,15 @@
   "package": "me.korbyntalks.skulk.mixin",
   "compatibilityLevel": "JAVA_8",
   "mixins": [
+    "SkulkMixin_Minecraft",
+    "SkulkMixin_MinecraftApplet",
     "block.SkulkMixin_ChestBlock",
     "block.SkulkMixin_FurnaceBlock",
     "gui.SkulkMixin_AddConfigButton",
     "gui.SkulkMixin_AddQuitGame",
     "gui.SkulkMixin_LoadWorldScreen",
     "render.SkulkMixin_GameRenderer",
-    "sound.SkulkMixin_SoundEngine",
-    "SkulkMixin_Minecraft"
+    "sound.SkulkMixin_SoundEngine"
   ],
   "injectors": {
     "defaultRequire": 1

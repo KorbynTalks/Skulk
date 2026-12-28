@@ -112,7 +112,7 @@ public abstract class SkulkMixin_ChestBlock extends BlockWithBlockEntity {
 
     @Unique
     private void checkIfRotationsAreDifferent(World world, int x, int y, int z) {
-        // These statements literally go off-screen for me 💀 but they make sense (to me) so don't touch!
+        // These statements literally go off-screen* for me 💀 but they make sense (to me) so don't touch!
         if (world.getBlockMetadata(x, y, z) != world.getBlockMetadata(x + 1, y, z) && world.getBlock(x + 1, y, z) == this.id) {
             world.setBlockMetadata(x, y, z, world.getBlockMetadata(x + 1, y, z));
         } else if(world.getBlockMetadata(x, y, z) != world.getBlockMetadata(x - 1, y, z) && world.getBlock(x - 1, y, z) == this.id) {
