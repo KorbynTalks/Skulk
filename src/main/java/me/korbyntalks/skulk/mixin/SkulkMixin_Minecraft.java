@@ -1,8 +1,6 @@
 package me.korbyntalks.skulk.mixin;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.world.World;
-import org.lwjgl.opengl.Display;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -16,9 +14,6 @@ public abstract class SkulkMixin_Minecraft {
     public int width;
     @Shadow
     public int height;
-
-    @Shadow
-    public World world;
 
     @Redirect(method = "lockMouse", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Mouse;lock()V"))
     private void lockMouse(net.minecraft.client.Mouse instance) {
