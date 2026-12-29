@@ -19,7 +19,9 @@ import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import java.util.Objects;
 
 @Mixin(LoadWorldScreen.class)
@@ -35,6 +37,28 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
     String[] simpleWorldNames = {"", "", "", "", ""};
 
     @Unique
+    private static String[] floorWorlds(String[] array) {
+        List<String> list = new ArrayList<>();
+
+        for(int i = 0; i < 5; i++) {
+            Skulk.LOGGER.info(String.valueOf(i));
+            if(i < array.length) {
+                if (Config.grabDebug() == 1) {
+                    Skulk.LOGGER.info("Adding previous string");
+                }
+                list.add(array[i]);
+            } else {
+                if (Config.grabDebug() == 1) {
+                    Skulk.LOGGER.info("Adding new string");
+                }
+                list.add("-");
+            }
+        }
+
+        return Arrays.stream(list.toArray()).map(Object::toString).toArray(String[]::new);
+    }
+
+    @Unique
     private void loadWorldList() throws IOException {
         worldDir = Paths.get(WorkingDirectory.Get() + "/saves/");
         worlds = Arrays.stream(Files.list(worldDir).toArray()).map(Object::toString).toArray(String[]::new);
@@ -43,13 +67,20 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
 
         if(worlds.length > 5) {
             worlds = Arrays.stream(worlds).limit(5).toArray(String[]::new);
+        } else if(worlds.length != 5) {
+            worlds = floorWorlds(worlds);
         }
-        for(int i = 0; i < worlds.length; i++) {
+
+        for(int i = 0; i < 5; i++) {
             if (Config.grabDebug() == 1) {
                 Skulk.LOGGER.info("iteration " + i);
             }
             int lastSlash = worlds[i].lastIndexOf("/");
             simpleWorldNames[i] = worlds[i].substring(lastSlash + 1);
+
+            if(Objects.equals(simpleWorldNames[i], "")) {
+                simpleWorldNames[i] = "-";
+            }
         }
     }
 
@@ -72,11 +103,11 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
     private void loadWorldFile(ButtonWidget par1, CallbackInfo ci) {
         String selectedWorld = par1.message;
 
-        if (Objects.equals(selectedWorld, "")) {
+        if (Objects.equals(selectedWorld, "-")) {
             return;
         } else {
             if (Config.grabDebug() == 1) {
-                Skulk.LOGGER.info("Selected world: " + selectedWorld);
+                Skulk.LOGGER.info("Selected world: {}", selectedWorld);
             }
 
             Path worldPath = Paths.get(worldDir + "/" + selectedWorld);

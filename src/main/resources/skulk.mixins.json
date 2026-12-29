@@ -11,6 +11,7 @@
     "gui.SkulkMixin_EnterWorldNameScreen",
     "gui.SkulkMixin_LoadWorldScreen",
     "gui.SkulkMixin_OptionsScreen",
+    "gui.SkulkMixin_SaveWorldScreen",
     "render.SkulkMixin_GameRenderer",
     "sound.SkulkMixin_SoundEngine"
   ],
