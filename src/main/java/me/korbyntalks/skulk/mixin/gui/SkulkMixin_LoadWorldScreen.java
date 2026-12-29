@@ -12,7 +12,6 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.io.File;
@@ -21,6 +20,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Arrays;
+import java.util.Objects;
 
 @Mixin(LoadWorldScreen.class)
 public abstract class SkulkMixin_LoadWorldScreen extends Screen {
@@ -68,16 +68,21 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
         return null;
     }
 
-    @Redirect(method = "buttonClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/world/LoadWorldScreen;selectWorld(I)V"))
-    private void loadWorldFile(LoadWorldScreen instance, int i) {
-        String selectedWorld = ((ButtonWidget)(this.buttons.get(i))).message;
-        if (Config.grabDebug() == 1) {
-            Skulk.LOGGER.info("Selected world: " + selectedWorld);
-        }
+    @Inject(method = "buttonClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/world/LoadWorldScreen;selectWorld(I)V"))
+    private void loadWorldFile(ButtonWidget par1, CallbackInfo ci) {
+        String selectedWorld = par1.message;
 
-        Path worldPath = Paths.get(worldDir + "/" + selectedWorld);
-        this.selectWorldFile(worldPath.toFile());
-        this.minecraft.openScreen(null);
+        if (Objects.equals(selectedWorld, "")) {
+            return;
+        } else {
+            if (Config.grabDebug() == 1) {
+                Skulk.LOGGER.info("Selected world: " + selectedWorld);
+            }
+
+            Path worldPath = Paths.get(worldDir + "/" + selectedWorld);
+            this.selectWorldFile(worldPath.toFile());
+            this.minecraft.openScreen(null);
+        }
     }
 
     @Inject(method = "selectWorldFile", at = @At(value = "HEAD"))
