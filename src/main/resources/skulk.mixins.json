@@ -7,9 +7,10 @@
     "SkulkMixin_MinecraftApplet",
     "block.SkulkMixin_ChestBlock",
     "block.SkulkMixin_FurnaceBlock",
-    "gui.SkulkMixin_AddConfigButton",
     "gui.SkulkMixin_AddQuitGame",
+    "gui.SkulkMixin_EnterWorldNameScreen",
     "gui.SkulkMixin_LoadWorldScreen",
+    "gui.SkulkMixin_OptionsScreen",
     "render.SkulkMixin_GameRenderer",
     "sound.SkulkMixin_SoundEngine"
   ],

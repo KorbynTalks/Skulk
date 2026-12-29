@@ -1,16 +1,85 @@
 package me.korbyntalks.skulk.mixin.gui;
 
+import me.korbyntalks.modConfigUtils.utils.WorkingDirectory;
+import me.korbyntalks.skulk.Skulk;
+import me.korbyntalks.skulk.config.Config;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.screen.world.LoadWorldScreen;
+import net.minecraft.client.gui.widget.ButtonWidget;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.Arrays;
 
 @Mixin(LoadWorldScreen.class)
-public class SkulkMixin_LoadWorldScreen extends Screen {
+public abstract class SkulkMixin_LoadWorldScreen extends Screen {
+    @Shadow
+    protected abstract void selectWorldFile(File file);
+
+    @Unique
+    Path worldDir;
+    @Unique
+    String[] worlds;
+    @Unique
+    String[] simpleWorldNames = {"", "", "", "", ""};
+
+    @Unique
+    private void loadWorldList() throws IOException {
+        worldDir = Paths.get(WorkingDirectory.Get() + "/saves/");
+        worlds = Arrays.stream(Files.list(worldDir).toArray()).map(Object::toString).toArray(String[]::new);
+
+        Arrays.sort(worlds);
+
+        if(worlds.length > 5) {
+            worlds = Arrays.stream(worlds).limit(5).toArray(String[]::new);
+        }
+        for(int i = 0; i < worlds.length; i++) {
+            if (Config.grabDebug() == 1) {
+                Skulk.LOGGER.info("iteration " + i);
+            }
+            int lastSlash = worlds[i].lastIndexOf("/");
+            simpleWorldNames[i] = worlds[i].substring(lastSlash + 1);
+        }
+    }
+
+    @ModifyArg(method = "run", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/world/LoadWorldScreen;updateButtons([Ljava/lang/String;)V"))
+    private String[] worldList(String[] worldNames) {
+        try {
+            loadWorldList();
+            if(Config.grabDebug() == 1) {
+                Skulk.LOGGER.info("Simple World names: {} World directories: {}", Arrays.toString(simpleWorldNames), Arrays.toString(worlds));
+            }
+            return simpleWorldNames;
+        } catch (IOException e) {
+            Skulk.LOGGER.warn("World list could not be loaded! {}", String.valueOf(e));
+        }
+
+        return null;
+    }
+
+    @Redirect(method = "buttonClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/world/LoadWorldScreen;selectWorld(I)V"))
+    private void loadWorldFile(LoadWorldScreen instance, int i) {
+        String selectedWorld = ((ButtonWidget)(this.buttons.get(i))).message;
+        if (Config.grabDebug() == 1) {
+            Skulk.LOGGER.info("Selected world: " + selectedWorld);
+        }
+
+        Path worldPath = Paths.get(worldDir + "/" + selectedWorld);
+        this.selectWorldFile(worldPath.toFile());
+        this.minecraft.openScreen(null);
+    }
+
     @Inject(method = "selectWorldFile", at = @At(value = "HEAD"))
     private void setWorldToNull(File par1, CallbackInfo ci) {
         minecraft.world = null;
