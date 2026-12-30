@@ -41,12 +41,17 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
     @Unique
     String[] simpleWorldNames = {"", "", "", "", ""};
 
+    @Inject(method = "init", at = @At(value = "HEAD"))
+    private void clearButtons(CallbackInfo ci) {
+        this.buttons.clear();
+    }
+
     @Unique
     private static String[] floorWorlds(String[] array) {
         List<String> list = new ArrayList<>();
 
         for(int i = 0; i < 5; i++) {
-            Skulk.LOGGER.info(String.valueOf(i));
+            Skulk.LOGGER.info("iteration {} (floor)", i);
             if(i < array.length) {
                 if (Config.grabDebug() == 1) {
                     Skulk.LOGGER.info("Adding previous string");
@@ -85,7 +90,7 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
         */
         for(int i = 0; i < 5; i++) {
             if (Config.grabDebug() == 1) {
-                Skulk.LOGGER.info("iteration " + i);
+                Skulk.LOGGER.info("iteration {} (Simple World Names)", i);
             }
             int lastSlash = worlds[i].lastIndexOf("/");
             simpleWorldNames[i] = worlds[i].substring(lastSlash + 1);
