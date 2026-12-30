@@ -48,7 +48,7 @@ public class Skulk implements ModInitializer {
                             "For now, please play the game in a x11 session,\nplease keep in mind that closing the game causes you to get logged out. This is also not my fault.");
                 }
             } catch (IOException e) {
-                throw new RuntimeException(e);
+                Skulk.LOGGER.error("Something went wrong when trying to get the users Linux Distro name. {}", String.valueOf(e));
             }
         }
     }
