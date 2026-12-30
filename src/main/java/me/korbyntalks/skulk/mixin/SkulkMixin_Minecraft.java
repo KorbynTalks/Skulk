@@ -15,14 +15,14 @@ public abstract class SkulkMixin_Minecraft {
     @Shadow
     public int height;
 
+    @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;destroy()V"))
+    private void fullyShutdown(CallbackInfo ci) {
+        System.exit(0);
+    }
+
     @Redirect(method = "lockMouse", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/Mouse;lock()V"))
     private void lockMouse(net.minecraft.client.Mouse instance) {
         org.lwjgl.input.Mouse.setCursorPosition(width / 2, height / 2);
         org.lwjgl.input.Mouse.setGrabbed(true);
-    }
-
-    @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;destroy()V"))
-    private void fullyShutdown(CallbackInfo ci) {
-        System.exit(0);
     }
 }

@@ -6,7 +6,11 @@ import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.awt.*;
+import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
+import java.util.Objects;
 
 public class Skulk implements ModInitializer {
     public static final String MOD_ID = "skulk";
@@ -30,6 +34,22 @@ public class Skulk implements ModInitializer {
 
             System.setProperty("http.proxyHost", "betacraft.ee");
             System.setProperty("http.proxyPort", "11702");
+        }
+
+        if(Objects.equals(System.getProperty("os.name"), "Linux")) {
+            try {
+                Process p = Runtime.getRuntime().exec("uname -a");
+                BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
+
+                if(bufferedReader.readLine().contains("7.0.0-56-generic #56-Ubuntu")) {
+                    Skulk.LOGGER.warn("It looks like you might be using Linux Mint 27 Adrian. \n" +
+                            "There is a bug if you are in a Wayland session where the mouse gets unlocked everytime you try to punch/swing. \n" +
+                            "This is not my/the mods fault. Please report to the Mint developers if you can about this issue. \n" +
+                            "For now, please play the game in a x11 session,\nplease keep in mind that closing the game causes you to get logged out. This is also not my fault.");
+                }
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
         }
     }
 }
