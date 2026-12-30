@@ -29,6 +29,11 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
     @Shadow
     protected abstract void selectWorldFile(File file);
 
+    @Shadow
+    protected abstract void updateButtons(String[] worldNames);
+
+    @Shadow
+    private String[] worldNames;
     @Unique
     Path worldDir;
     @Unique
@@ -104,6 +109,50 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
         }
 
         return null;
+    }
+
+    @Override
+    @Unique
+    protected void mouseClicked(int mouseX, int mouseY, int button) {
+        if(button == 1) {
+            for (Object o : this.buttons) {
+                ButtonWidget buttonWidget;
+                if ((buttonWidget = (ButtonWidget) o).mouseClicked(mouseX, mouseY)) {
+                    this.minecraft.soundEngine.play("random.click", 1.0F, 1.0F);
+                    this.minecraft.soundEngine.play("random.fizz", 0.4F, 1.0F);
+                    rightButtonClicked(buttonWidget);
+                }
+            }
+        } else if(button == 0) {
+            for (Object o : this.buttons) {
+                ButtonWidget buttonWidget;
+                if ((buttonWidget = (ButtonWidget) o).mouseClicked(mouseX, mouseY)) {
+                    this.minecraft.soundEngine.play("random.click", 1.0F, 1.0F);
+                    buttonClicked(buttonWidget);
+                }
+            }
+        }
+    }
+
+    @Unique
+    private void rightButtonClicked(ButtonWidget button) {
+        String selectedWorld = button.message;
+
+        if (Objects.equals(selectedWorld, "-")) {
+            return;
+        } else if(button.id < 5) {
+            if (Config.grabDebug() == 1) {
+                Skulk.LOGGER.info("Selected world to delete: {}", selectedWorld);
+            }
+
+            Path worldPath = Paths.get(worldDir + "/" + selectedWorld);
+            try {
+                Files.delete(worldPath);
+                this.updateButtons(worldList(this.worldNames));
+            } catch (IOException e) {
+                Skulk.LOGGER.warn("Something went wrong deleting {}! {}", selectedWorld, e);
+            }
+        }
     }
 
     @Inject(method = "buttonClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screen/world/LoadWorldScreen;selectWorld(I)V"))

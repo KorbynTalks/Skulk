@@ -1,9 +1,8 @@
 package me.korbyntalks.skulk.mixin;
 
 import me.korbyntalks.skulk.Skulk;
+import me.korbyntalks.skulk.config.Config;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.world.World;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.opengl.Display;
 import org.spongepowered.asm.mixin.Mixin;
@@ -53,7 +52,9 @@ public abstract class SkulkMixin_Minecraft {
         this.fullscreen = !this.fullscreen;
 
         if(this.fullscreen) {
-            Skulk.LOGGER.info("Entering fullscreen.");
+            if (Config.grabDebug() == 1) {
+                Skulk.LOGGER.info("Entering fullscreen.");
+            }
             try {
                 Display.setFullscreen(true);
             } catch (LWJGLException e) {
@@ -65,7 +66,9 @@ public abstract class SkulkMixin_Minecraft {
                 this.resize(this.width, this.height);
             }
         } else {
-            Skulk.LOGGER.info("Exiting fullscreen.");
+            if (Config.grabDebug() == 1) {
+                Skulk.LOGGER.info("Exiting fullscreen.");
+            }
             try {
                 Display.setFullscreen(false);
             } catch (LWJGLException e) {
