@@ -27,28 +27,10 @@ public abstract class SkulkMixin_Minecraft {
     private boolean fullscreen;
 
     @Shadow
-    public boolean focused;
-
-    @Shadow
-    private int initWidth;
-
-    @Shadow
-    private int initHeight;
-
-    @Shadow
     public Canvas canvas;
 
     @Shadow
     protected abstract void resize(int width, int height);
-
-    @Shadow
-    public World world;
-
-    @Shadow
-    public abstract void openScreen(Screen screen);
-
-    @Shadow
-    public abstract void lockMouse();
 
     @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;destroy()V"))
     private void fullyShutdown(CallbackInfo ci) {
