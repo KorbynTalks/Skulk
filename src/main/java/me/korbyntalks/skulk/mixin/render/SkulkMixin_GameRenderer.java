@@ -48,7 +48,7 @@ public abstract class SkulkMixin_GameRenderer {
 
                 if (minecraft.screen == null) {
                     if(!org.lwjgl.input.Mouse.isGrabbed() && Display.isActive()) {
-                        org.lwjgl.input.Mouse.setGrabbed(true);
+                        minecraft.lockMouse();
                     }
 
                     if(player == null) {

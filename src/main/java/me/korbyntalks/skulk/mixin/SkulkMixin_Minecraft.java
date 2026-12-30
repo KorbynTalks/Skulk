@@ -1,12 +1,20 @@
 package me.korbyntalks.skulk.mixin;
 
+import me.korbyntalks.skulk.Skulk;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.world.World;
+import org.lwjgl.LWJGLException;
+import org.lwjgl.opengl.Display;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.awt.*;
 
 @Mixin(Minecraft.class)
 public abstract class SkulkMixin_Minecraft {
@@ -14,6 +22,33 @@ public abstract class SkulkMixin_Minecraft {
     public int width;
     @Shadow
     public int height;
+
+    @Shadow
+    private boolean fullscreen;
+
+    @Shadow
+    public boolean focused;
+
+    @Shadow
+    private int initWidth;
+
+    @Shadow
+    private int initHeight;
+
+    @Shadow
+    public Canvas canvas;
+
+    @Shadow
+    protected abstract void resize(int width, int height);
+
+    @Shadow
+    public World world;
+
+    @Shadow
+    public abstract void openScreen(Screen screen);
+
+    @Shadow
+    public abstract void lockMouse();
 
     @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;destroy()V"))
     private void fullyShutdown(CallbackInfo ci) {
@@ -24,5 +59,41 @@ public abstract class SkulkMixin_Minecraft {
     private void lockMouse(net.minecraft.client.Mouse instance) {
         org.lwjgl.input.Mouse.setCursorPosition(width / 2, height / 2);
         org.lwjgl.input.Mouse.setGrabbed(true);
+    }
+
+    /**
+     * @author KorbynTalks
+     * @reason It just sucked, also no reason to modify except fixing the weird behavior it used to have which is what I am already doing.
+     * Can you tell I am getting tired of making these?
+     */
+    @Overwrite
+    public final void toggleFullscreen() {
+        this.fullscreen = !this.fullscreen;
+
+        if(this.fullscreen) {
+            Skulk.LOGGER.info("Entering fullscreen.");
+            try {
+                Display.setFullscreen(true);
+            } catch (LWJGLException e) {
+                Skulk.LOGGER.error("Something went wrong when going into fullscreen! {}", String.valueOf(e));
+            } finally {
+                this.width = Display.getWidth();
+                this.height = Display.getHeight();
+
+                this.resize(this.width, this.height);
+            }
+        } else {
+            Skulk.LOGGER.info("Exiting fullscreen.");
+            try {
+                Display.setFullscreen(false);
+            } catch (LWJGLException e) {
+                Skulk.LOGGER.error("Something went wrong when exiting fullscreen! {}", String.valueOf(e));
+            } finally {
+                this.width = this.canvas.getWidth();
+                this.height = this.canvas.getHeight();
+
+                this.resize(this.width, this.height);
+            }
+        }
     }
 }

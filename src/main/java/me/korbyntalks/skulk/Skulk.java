@@ -19,12 +19,12 @@ public class Skulk implements ModInitializer {
 
     @Override
     public void onInitialize() {
-        LOGGER.info("Lubricating Indev with Skulk..");
+        LOGGER.info("Skulked inside the Indev src...");
 
         try {
             Config.initializeConfig();
         } catch (IOException e) {
-            LOGGER.warn("Something went wrong when Initializing the Config. Using default values.");
+            LOGGER.warn("Something went wrong when initializing the config. Using default values.");
         }
 
         if (Config.grabBetacraftProxy() == 1) {
@@ -42,10 +42,10 @@ public class Skulk implements ModInitializer {
                 BufferedReader bufferedReader = new BufferedReader(new InputStreamReader(p.getInputStream()));
 
                 if(bufferedReader.readLine().contains("7.0.0-56-generic #56-Ubuntu")) {
-                    Skulk.LOGGER.warn("It looks like you might be using Linux Mint 27 Adrian. \n" +
-                            "There is a bug if you are in a Wayland session where the mouse gets unlocked everytime you try to punch/swing. \n" +
-                            "This is not my/the mods fault. Please report to the Mint developers if you can about this issue. \n" +
-                            "For now, please play the game in a x11 session,\nplease keep in mind that closing the game causes you to get logged out. This is also not my fault.");
+                    Skulk.LOGGER.warn("It looks like you might be using Linux Mint 27 Adrian.\n" +
+                            "There is a bug that happens when you are in a Wayland session that makes the mouse gets unlocked everytime you try to punch/swing while playing windowed mode.\n" +
+                            "This is not my/the mods fault. Please report to the Mint developers if you can about this issue.\n" +
+                            "For now, please play the game in a x11 session, or play in fullscreen by pressing F11 on your Keyboard.\nplease keep in mind that closing the game on x11 causes you to get logged out. This is also not my fault.");
                 }
             } catch (IOException e) {
                 Skulk.LOGGER.error("Something went wrong when trying to get the users Linux Distro name. {}", String.valueOf(e));
