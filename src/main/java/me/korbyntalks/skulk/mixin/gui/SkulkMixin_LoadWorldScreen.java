@@ -65,12 +65,19 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
 
         Arrays.sort(worlds);
 
+        // Make sure there aren't more than 5 worlds in the array.
         if(worlds.length > 5) {
             worlds = Arrays.stream(worlds).limit(5).toArray(String[]::new);
-        } else if(worlds.length != 5) {
+        } else if(worlds.length != 5) { // Also make sure the length of the array is 5, if not, floor it to 5.
             worlds = floorWorlds(worlds);
         }
 
+        /*
+            Simplify every world (more specifically just 5 worlds, because that is the max the world screens can allow to show at once)
+            in worlds array to just the filename and put them in the simpleWorldNames array. This is the names we represent
+            to the user in the world screens. If we just use the strings that are in the worlds array it would show a giant
+            line of text overflowing the button showing the directory the world is in, which isn't exactly pretty to look at.
+        */
         for(int i = 0; i < 5; i++) {
             if (Config.grabDebug() == 1) {
                 Skulk.LOGGER.info("iteration " + i);
