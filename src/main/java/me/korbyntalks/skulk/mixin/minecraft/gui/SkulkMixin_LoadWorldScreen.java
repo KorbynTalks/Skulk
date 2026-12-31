@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.gui;
+package me.korbyntalks.skulk.mixin.minecraft.gui;
 
 import me.korbyntalks.modConfigUtils.utils.WorkingDirectory;
 import me.korbyntalks.skulk.Skulk;
@@ -59,7 +59,9 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
         List<String> list = new ArrayList<>();
 
         for(int i = 0; i < 5; i++) {
-            Skulk.LOGGER.info("iteration {} (floor)", i);
+            if (Config.grabDebug() == 1) {
+                Skulk.LOGGER.info("iteration {} (floor)", i);
+            }
             if(i < array.length) {
                 if (Config.grabDebug() == 1) {
                     Skulk.LOGGER.info("Adding previous string");
@@ -87,12 +89,7 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
 
         Arrays.sort(worlds);
 
-        // Make sure there aren't more than 5 worlds in the array.
-        if(worlds.length > 5) {
-            worlds = Arrays.stream(worlds).limit(5).toArray(String[]::new);
-        } else if(worlds.length != 5) { // Also make sure the length of the array is 5, if not, floor it to 5.
-            worlds = floorWorlds(worlds);
-        }
+        worlds = floorWorlds(worlds);
 
         /*
             Simplify every world (more specifically just 5 worlds, because that is the max the world screens can allow to show at once)

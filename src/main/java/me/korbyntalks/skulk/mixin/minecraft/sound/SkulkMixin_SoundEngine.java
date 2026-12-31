@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.sound;
+package me.korbyntalks.skulk.mixin.minecraft.sound;
 
 import me.korbyntalks.skulk.config.Config;
 import net.minecraft.client.sound.SoundEngine;

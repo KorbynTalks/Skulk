@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.block;
+package me.korbyntalks.skulk.mixin.minecraft.block;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import me.korbyntalks.skulk.config.Config;

@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin;
+package me.korbyntalks.skulk.mixin.minecraft;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.MinecraftApplet;

@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.gui;
+package me.korbyntalks.skulk.mixin.minecraft.gui;
 
 import me.korbyntalks.skulk.gui.screen.SkulkConfigScreen;
 import net.minecraft.client.gui.screen.Screen;

@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.render;
+package me.korbyntalks.skulk.mixin.minecraft.render;
 
 import me.korbyntalks.skulk.Skulk;
 import me.korbyntalks.skulk.config.Config;

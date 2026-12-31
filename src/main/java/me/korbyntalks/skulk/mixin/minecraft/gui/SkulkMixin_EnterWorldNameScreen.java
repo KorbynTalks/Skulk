@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.gui;
+package me.korbyntalks.skulk.mixin.minecraft.gui;
 
 import me.korbyntalks.modConfigUtils.utils.WorkingDirectory;
 import me.korbyntalks.skulk.Skulk;

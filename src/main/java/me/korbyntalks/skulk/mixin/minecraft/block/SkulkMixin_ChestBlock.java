@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.block;
+package me.korbyntalks.skulk.mixin.minecraft.block;
 
 import me.korbyntalks.skulk.config.Config;
 import net.minecraft.block.Block;

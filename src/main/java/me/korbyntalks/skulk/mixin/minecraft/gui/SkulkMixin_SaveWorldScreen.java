@@ -1,4 +1,4 @@
-package me.korbyntalks.skulk.mixin.gui;
+package me.korbyntalks.skulk.mixin.minecraft.gui;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

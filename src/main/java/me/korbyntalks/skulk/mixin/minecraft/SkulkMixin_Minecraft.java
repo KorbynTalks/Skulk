@@ -1,8 +1,10 @@
-package me.korbyntalks.skulk.mixin;
+package me.korbyntalks.skulk.mixin.minecraft;
 
 import me.korbyntalks.skulk.Skulk;
 import me.korbyntalks.skulk.config.Config;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screen.Screen;
+import net.minecraft.world.World;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.opengl.Display;
 import org.spongepowered.asm.mixin.Mixin;
@@ -12,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.io.PrintStream;
 
 @Mixin(Minecraft.class)
 public abstract class SkulkMixin_Minecraft {
@@ -31,6 +35,16 @@ public abstract class SkulkMixin_Minecraft {
 
     @Shadow
     private int initHeight;
+
+    @Shadow
+    public abstract void openScreen(Screen screen);
+
+    @Redirect(method = "run", at = @At(value = "INVOKE", target = "Ljava/io/PrintStream;println(Ljava/lang/String;)V"))
+    private void redirectPrintlnCalls(PrintStream instance, String x) {
+        if(Config.grabDebug() == 1) {
+            Skulk.LOGGER.info(x);
+        }
+    }
 
     @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/sound/SoundEngine;shutdown()V", shift = At.Shift.BEFORE))
     private void fullyShutdown(CallbackInfo ci) {
