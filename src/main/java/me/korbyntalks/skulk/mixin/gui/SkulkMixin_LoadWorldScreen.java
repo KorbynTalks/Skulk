@@ -40,6 +40,14 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
     String[] worlds;
     @Unique
     String[] simpleWorldNames = {"", "", "", "", ""};
+    @Unique
+    String lineSeparator() {
+        if(System.getProperty("os.name").contains("win")) {
+            return "\\";
+        }
+
+        return "/";
+    }
 
     @Inject(method = "init", at = @At(value = "HEAD"))
     private void clearButtons(CallbackInfo ci) {
@@ -70,7 +78,7 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
 
     @Unique
     private void loadWorldList() throws IOException {
-        worldDir = Paths.get(WorkingDirectory.Get() + "/saves/");
+        worldDir = Paths.get(WorkingDirectory.Get() + lineSeparator() + "saves");
         worlds = Arrays.stream(Files.list(worldDir).toArray()).map(Object::toString).toArray(String[]::new);
 
         Arrays.sort(worlds);
@@ -92,7 +100,12 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
             if (Config.grabDebug() == 1) {
                 Skulk.LOGGER.info("iteration {} (Simple World Names)", i);
             }
-            int lastSlash = worlds[i].lastIndexOf("/");
+
+            if(worlds[i].contains("\\")) {
+                worlds[i] = worlds[i].replace("\\", "/");
+            }
+
+            int lastSlash = worlds[i].lastIndexOf(lineSeparator());
             simpleWorldNames[i] = worlds[i].substring(lastSlash + 1);
 
             if(Objects.equals(simpleWorldNames[i], "")) {
@@ -119,7 +132,7 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
     @Override
     @Unique
     protected void mouseClicked(int mouseX, int mouseY, int button) {
-        if(button == 1) {
+        if(button == 1) { // Right click
             for (Object o : this.buttons) {
                 ButtonWidget buttonWidget;
                 if ((buttonWidget = (ButtonWidget) o).mouseClicked(mouseX, mouseY)) {
@@ -128,7 +141,7 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
                     rightButtonClicked(buttonWidget);
                 }
             }
-        } else if(button == 0) {
+        } else if(button == 0) { // Left click
             for (Object o : this.buttons) {
                 ButtonWidget buttonWidget;
                 if ((buttonWidget = (ButtonWidget) o).mouseClicked(mouseX, mouseY)) {
@@ -150,7 +163,7 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
                 Skulk.LOGGER.info("Selected world to delete: {}", selectedWorld);
             }
 
-            Path worldPath = Paths.get(worldDir + "/" + selectedWorld);
+            Path worldPath = Paths.get(worldDir + lineSeparator() + selectedWorld);
             try {
                 Files.delete(worldPath);
                 this.updateButtons(worldList(this.worldNames));
@@ -171,7 +184,16 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
                 Skulk.LOGGER.info("Selected world: {}", selectedWorld);
             }
 
-            Path worldPath = Paths.get(worldDir + "/" + selectedWorld);
+            Path worldPath = Paths.get(worldDir + lineSeparator() + selectedWorld);
+
+            if(Files.isDirectory(worldPath)) {
+                Skulk.LOGGER.warn("World selected is a directory, not a file! Please choose something else, delete it, or switch your game directory.");
+                return;
+            } else if(Files.notExists(worldPath)) {
+                Skulk.LOGGER.warn("World selected does not exist, or does not exist anymore. Did you delete it externally? (outside of the game)");
+                return;
+            }
+
             this.selectWorldFile(worldPath.toFile());
             this.minecraft.openScreen(null);
         }
