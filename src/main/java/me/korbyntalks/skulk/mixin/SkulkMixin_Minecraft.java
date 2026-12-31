@@ -5,7 +5,6 @@ import me.korbyntalks.skulk.config.Config;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.opengl.Display;
-import org.lwjgl.opengl.DisplayMode;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -13,9 +12,6 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-
-import java.awt.*;
-import java.util.Arrays;
 
 @Mixin(Minecraft.class)
 public abstract class SkulkMixin_Minecraft {
@@ -28,13 +24,7 @@ public abstract class SkulkMixin_Minecraft {
     private boolean fullscreen;
 
     @Shadow
-    public Canvas canvas;
-
-    @Shadow
     protected abstract void resize(int width, int height);
-
-    @Shadow
-    private int ticks;
 
     @Shadow
     private int initWidth;
