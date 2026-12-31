@@ -79,6 +79,10 @@ public abstract class SkulkMixin_LoadWorldScreen extends Screen {
     @Unique
     private void loadWorldList() throws IOException {
         worldDir = Paths.get(WorkingDirectory.Get() + lineSeparator() + "saves");
+        if(!Files.exists(worldDir)) {
+            Files.createDirectory(worldDir);
+        }
+
         worlds = Arrays.stream(Files.list(worldDir).toArray()).map(Object::toString).toArray(String[]::new);
 
         Arrays.sort(worlds);

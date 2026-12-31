@@ -5,6 +5,7 @@ import me.korbyntalks.skulk.config.Config;
 import net.minecraft.client.Minecraft;
 import org.lwjgl.LWJGLException;
 import org.lwjgl.opengl.Display;
+import org.lwjgl.opengl.DisplayMode;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -14,6 +15,7 @@ import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.awt.*;
+import java.util.Arrays;
 
 @Mixin(Minecraft.class)
 public abstract class SkulkMixin_Minecraft {
@@ -30,6 +32,15 @@ public abstract class SkulkMixin_Minecraft {
 
     @Shadow
     protected abstract void resize(int width, int height);
+
+    @Shadow
+    private int ticks;
+
+    @Shadow
+    private int initWidth;
+
+    @Shadow
+    private int initHeight;
 
     @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/sound/SoundEngine;shutdown()V", shift = At.Shift.BEFORE))
     private void fullyShutdown(CallbackInfo ci) {
@@ -66,13 +77,16 @@ public abstract class SkulkMixin_Minecraft {
             }
             try {
                 Display.setFullscreen(true);
-            } catch (LWJGLException e) {
-                Skulk.LOGGER.error("Something went wrong when going into fullscreen! {}", String.valueOf(e));
-            } finally {
-                this.width = Display.getWidth();
-                this.height = Display.getHeight();
+                Display.update();
 
+                this.width = Display.getDisplayMode().getWidth();
+                this.height = Display.getDisplayMode().getHeight();
+
+                this.unlockMouse();
                 this.resize(this.width, this.height);
+                Thread.sleep(5L);
+            } catch (LWJGLException | InterruptedException e) {
+                Skulk.LOGGER.error("Something went wrong when going into fullscreen! {}", String.valueOf(e));
             }
         } else {
             if (Config.grabDebug() == 1) {
@@ -80,11 +94,12 @@ public abstract class SkulkMixin_Minecraft {
             }
             try {
                 Display.setFullscreen(false);
+                Display.update();
             } catch (LWJGLException e) {
                 Skulk.LOGGER.error("Something went wrong when exiting fullscreen! {}", String.valueOf(e));
             } finally {
-                this.width = this.canvas.getWidth();
-                this.height = this.canvas.getHeight();
+                this.width = this.initWidth;
+                this.height = this.initHeight;
 
                 this.resize(this.width, this.height);
             }
