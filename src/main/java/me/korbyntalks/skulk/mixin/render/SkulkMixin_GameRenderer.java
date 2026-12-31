@@ -47,8 +47,8 @@ public abstract class SkulkMixin_GameRenderer {
                 }
 
                 if (minecraft.screen == null) {
-                    if(!org.lwjgl.input.Mouse.isGrabbed() && Display.isActive()) {
-                        minecraft.lockMouse();
+                    if(!org.lwjgl.input.Mouse.isGrabbed() && !this.minecraft.paused) {
+                        org.lwjgl.input.Mouse.setGrabbed(true);
                     }
 
                     if(player == null) {
@@ -79,7 +79,7 @@ public abstract class SkulkMixin_GameRenderer {
                         }
                     }
                 } else {
-                    if(org.lwjgl.input.Mouse.isGrabbed()) {
+                    if(org.lwjgl.input.Mouse.isGrabbed() && this.minecraft.paused) {
                         org.lwjgl.input.Mouse.setGrabbed(false);
                     }
                 }

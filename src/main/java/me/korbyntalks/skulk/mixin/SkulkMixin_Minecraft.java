@@ -31,7 +31,7 @@ public abstract class SkulkMixin_Minecraft {
     @Shadow
     protected abstract void resize(int width, int height);
 
-    @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lorg/lwjgl/opengl/Display;destroy()V"))
+    @Inject(method = "shutdown", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/sound/SoundEngine;shutdown()V", shift = At.Shift.BEFORE))
     private void fullyShutdown(CallbackInfo ci) {
         System.exit(0);
     }
@@ -40,6 +40,15 @@ public abstract class SkulkMixin_Minecraft {
     private void lockMouse(net.minecraft.client.Mouse instance) {
         org.lwjgl.input.Mouse.setCursorPosition(width / 2, height / 2);
         org.lwjgl.input.Mouse.setGrabbed(true);
+    }
+
+    /**
+     * @author KorbynTalks
+     * @reason Original method was overly complicated. Also, this fixes Windows issues.
+     */
+    @Overwrite
+    private void unlockMouse() {
+        org.lwjgl.input.Mouse.setGrabbed(false);
     }
 
     /**
